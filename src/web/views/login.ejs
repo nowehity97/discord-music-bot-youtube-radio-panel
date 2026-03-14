@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discord Music Panel</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body class="login-screen">
+  <main class="login-layout">
+    <section class="login-hero">
+      <span class="hero-chip">Discord OAuth2</span>
+      <h1>Wygodne sterowanie muzyka przez Discord</h1>
+      <p>
+        Logowanie odbywa sie przez Discord. Po zalogowaniu od razu zobaczysz serwery wspolne z botem,
+        a panel sam dopasuje dostep do Twoich uprawnien na danym serwerze.
+      </p>
+      <ul class="feature-list">
+        <li>Wyszukiwanie YouTube z panelu WWW</li>
+        <li>Prawdziwa kolejka Lavalink z okladka i progress barem</li>
+        <li>Live volume, sterowanie playbackiem i zapis presetow</li>
+        <li>Realtime panel przez WebSocket</li>
+      </ul>
+    </section>
+
+    <section class="login-card">
+      <div class="brand-block compact">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="eyebrow">Discord Music Control</div>
+          <h2>Zaloguj sie przez Discord</h2>
+        </div>
+      </div>
+
+      <% if (error) { %>
+        <div class="alert error"><%= error %></div>
+      <% } %>
+
+      <a class="discord-login-button" href="<%= authorizePath %>">Wejdz do panelu</a>
+      <p class="muted small">Jesli bot i konto maja wspolny serwer, panel pokaze go automatycznie po zalogowaniu.</p>
+    </section>
+  </main>
+</body>
+</html>

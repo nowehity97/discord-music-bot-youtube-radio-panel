@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= botUser ? `${botUser.username} Panel` : 'Discord Music Panel' %></title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body class="app-body">
+  <header class="app-header">
+    <div class="brand-block compact">
+      <div class="brand-mark">M</div>
+      <div>
+        <div class="eyebrow">Discord Music Control</div>
+        <h1><%= botUser ? botUser.username : 'Music Panel' %></h1>
+        <p class="muted small">Prosty panel do sterowania muzyka i kolejka na zywo.</p>
+      </div>
+    </div>
+
+    <div class="session-box">
+      <% if (currentUser?.avatarUrl) { %>
+        <img class="session-avatar" src="<%= currentUser.avatarUrl %>" alt="Avatar" />
+      <% } else { %>
+        <div class="session-avatar placeholder"><%= (currentUser?.displayName || currentUser?.username || '?').slice(0, 1).toUpperCase() %></div>
+      <% } %>
+      <div class="session-copy">
+        <strong><%= currentUser?.displayName || currentUser?.username || 'Uzytkownik' %></strong>
+        <span class="muted small">Widzisz tylko serwery wspolne z botem.</span>
+      </div>
+      <form method="post" action="/logout">
+        <button class="ghost" type="submit">Wyloguj</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="app-shell simple-shell">
+    <section class="hero card compact-hero">
+      <div>
+        <span class="hero-chip">Szybki start</span>
+        <h2>Wybierz serwer i steruj od razu</h2>
+        <p class="hero-copy">Po lewej ustawiasz serwer i kanal panelu. Na srodku masz odtwarzanie, kolejke i szybkie akcje.</p>
+        <div class="button-row top-gap wrap-mobile">
+          <button id="refreshButton" class="ghost" type="button">Odswiez</button>
+          <span id="statusBadge" class="status-badge">Ladowanie...</span>
+          <span id="roleBadge" class="badge">Sprawdzam role...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card transport-card">
+      <div class="section-heading transport-heading">
+        <div>
+          <div class="eyebrow">Sterowanie</div>
+          <h2>Najwazniejsze akcje</h2>
+        </div>
+      </div>
+      <div class="transport-grid simple-transport-grid">
+        <button class="ghost transport-button" type="button" data-action="pause">Pauza</button>
+        <button class="ghost transport-button" type="button" data-action="resume">Wznow</button>
+        <button class="ghost transport-button" type="button" data-action="skip">Pomin</button>
+        <button class="danger transport-button" type="button" data-action="stop">Stop</button>
+        <div class="transport-volume">
+          <label>
+            <span>Glosnosc</span>
+            <input id="volumeInput" type="range" min="1" max="150" value="80" />
+          </label>
+          <strong id="volumeValue">80%</strong>
+          <button id="volumeButton" class="primary" type="button">Ustaw</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-grid simple-layout">
+      <aside class="card side-panel">
+        <div class="section-heading compact-heading">
+          <div>
+            <div class="eyebrow">Serwer</div>
+            <h2>Ustawienia</h2>
+          </div>
+        </div>
+
+        <label>
+          <span>Wybrany serwer</span>
+          <select id="guildSelect"></select>
+        </label>
+
+        <div id="guildCards" class="guild-grid hidden"></div>
+
+        <div class="top-gap">
+          <div id="guildMeta" class="meta-grid"></div>
+        </div>
+
+        <div class="top-gap">
+          <label>
+            <span>Kanal glosowy panelu</span>
+            <select id="channelSelect"></select>
+          </label>
+          <label class="top-gap-sm">
+            <span>Kanal tekstowy ogloszen</span>
+            <select id="textChannelSelect"></select>
+          </label>
+          <button id="saveChannelButton" class="primary top-gap-sm" type="button">Zapisz</button>
+          <p id="saveChannelHint" class="muted small top-gap-sm">Ladowanie ustawien serwera...</p>
+        </div>
+      </aside>
+
+      <section class="main-stack">
+        <section class="card">
+          <div class="section-heading compact-heading">
+            <div>
+              <div class="eyebrow">Teraz gra</div>
+              <h2>Odtwarzanie</h2>
+            </div>
+          </div>
+          <div id="nowPlaying" class="now-playing empty">Nic teraz nie gra.</div>
+          <div class="queue-block">
+            <div class="section-heading compact-heading">
+              <h3>Kolejka</h3>
+            </div>
+            <ol id="queueList" class="queue-list">
+              <li class="muted">Brak kolejki.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-heading compact-heading">
+            <div>
+              <div class="eyebrow">Dodaj muzyke</div>
+              <h2>YouTube i radio</h2>
+            </div>
+          </div>
+
+          <div class="form-stack">
+            <div class="controls-grid controls-grid-wide">
+              <label>
+                <span>Wyszukiwanie YouTube</span>
+                <input id="playQuery" type="text" placeholder="Tytul, link filmu albo playlista YouTube" />
+              </label>
+              <button id="playButton" class="primary" type="button">Dodaj</button>
+            </div>
+
+            <div class="controls-grid radio-grid">
+              <label>
+                <span>Nazwa radia</span>
+                <input id="radioTitle" type="text" placeholder="Np. Radio Internetowe" />
+              </label>
+              <label>
+                <span>URL streamu</span>
+                <input id="radioUrl" type="url" placeholder="https://example.com/stream.mp3" />
+              </label>
+              <button id="radioButton" class="ghost" type="button">Uruchom</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="library-grid">
+          <section class="card compact-library-card">
+            <div class="section-heading compact-heading">
+              <div>
+                <div class="eyebrow">Radio</div>
+                <h2>Playlisty stacji</h2>
+              </div>
+              <span id="playlistCountBadge" class="badge">0 list</span>
+            </div>
+
+            <div class="split-grid two-columns">
+              <div>
+                <label>
+                  <span>Playlista radiowa</span>
+                  <select id="playlistSelect"></select>
+                </label>
+                <div id="playlistSummary" class="summary-card empty top-gap-sm">Najpierw dodaj playliste radiowa.</div>
+                <button id="deletePlaylistButton" class="danger top-gap-sm" type="button">Usun playliste</button>
+              </div>
+              <div>
+                <label>
+                  <span>Nazwa playlisty</span>
+                  <input id="playlistName" type="text" placeholder="Np. Chill radio" />
+                </label>
+                <label class="top-gap-sm">
+                  <span>Opis</span>
+                  <textarea id="playlistDescription" placeholder="Krotki opis playlisty"></textarea>
+                </label>
+                <button id="createPlaylistButton" class="primary top-gap-sm" type="button">Dodaj playliste</button>
+              </div>
+            </div>
+
+            <div class="station-form top-gap">
+              <input id="stationItemName" type="text" placeholder="Nazwa stacji" />
+              <input id="stationItemUrl" type="url" placeholder="https://example.com/live.mp3" />
+              <button id="addItemButton" class="ghost" type="button">Dodaj stacje</button>
+            </div>
+
+            <div id="playlistItems" class="stations-grid"></div>
+          </section>
+
+          <section class="card compact-library-card">
+            <div class="section-heading compact-heading">
+              <div>
+                <div class="eyebrow">YouTube</div>
+                <h2>Presety</h2>
+              </div>
+              <span id="musicPlaylistCountBadge" class="badge">0 list</span>
+            </div>
+
+            <div class="split-grid two-columns">
+              <div>
+                <label>
+                  <span>Playlista muzyczna</span>
+                  <select id="musicPlaylistSelect"></select>
+                </label>
+                <div id="musicPlaylistSummary" class="summary-card empty top-gap-sm">Najpierw dodaj playliste muzyczna.</div>
+                <button id="deleteMusicPlaylistButton" class="danger top-gap-sm" type="button">Usun playliste</button>
+              </div>
+              <div>
+                <label>
+                  <span>Nazwa playlisty</span>
+                  <input id="musicPlaylistName" type="text" placeholder="Np. Impreza" />
+                </label>
+                <label class="top-gap-sm">
+                  <span>Opis</span>
+                  <textarea id="musicPlaylistDescription" placeholder="Krotki opis presetow"></textarea>
+                </label>
+                <button id="createMusicPlaylistButton" class="primary top-gap-sm" type="button">Dodaj playliste</button>
+              </div>
+            </div>
+
+            <div class="station-form top-gap">
+              <input id="musicItemName" type="text" placeholder="Nazwa pozycji" />
+              <input id="musicItemQuery" type="text" placeholder="Fraza albo link YouTube" />
+              <button id="addMusicItemButton" class="ghost" type="button">Dodaj preset</button>
+            </div>
+
+            <div id="musicPlaylistItems" class="stations-grid"></div>
+          </section>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>window.__INITIAL_STATE__ = <%- initialStateJson %>;</script>
+  <script src="/public/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "discord-music-panel-bot",
+  "version": "1.2.3",
+  "description": "Discord bot z polskim panelem WWW, logowaniem przez Discord i playlistami radiowymi, z YouTube przez Lavalink.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "deploy:commands": "node src/bot/deploy-commands.js",
+    "check": "node --check src/index.js && node --check src/bot/commands.js && node --check src/bot/deploy-commands.js && node --check src/config.js && node --check src/music/create-music-service.js && node --check src/storage/settings-repository.js && node --check src/web/discord-oauth.js && node --check src/web/create-web-app.js && node --check src/web/realtime-server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@discordjs/opus": "^0.10.0",
+    "@discordjs/voice": "^0.19.0",
+    "@distube/ytpl": "^1.2.4",
+    "discord.js": "^14.21.0",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "moonlink.js": "^5.0.0",
+    "ws": "^8.19.0",
+    "zod": "^3.24.2"
+  }
+}

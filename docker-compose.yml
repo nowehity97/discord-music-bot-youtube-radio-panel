@@ -1,0 +1,28 @@
+services:
+  lavalink:
+    image: ghcr.io/lavalink-devs/lavalink:4-alpine
+    container_name: discord-music-lavalink
+    restart: unless-stopped
+    environment:
+      - _JAVA_OPTIONS=-Xmx1G
+    volumes:
+      - ./lavalink-config/application.yml:/opt/Lavalink/application.yml
+      - ./lavalink-plugins:/opt/Lavalink/plugins
+    ports:
+      - "2333:2333"
+
+  bot:
+    build: .
+    container_name: discord-music-panel-bot
+    restart: unless-stopped
+    depends_on:
+      - lavalink
+    env_file:
+      - .env
+    environment:
+      - LAVALINK_HOST=lavalink
+      - LAVALINK_PORT=2333
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
