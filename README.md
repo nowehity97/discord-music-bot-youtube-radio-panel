@@ -228,3 +228,54 @@ Sprawdź, czy URL prowadzi bezpośrednio do strumienia audio, np. `.mp3`, `.aac`
 ## Autor
 
 Projekt przygotowany jako bot muzyczny Discord z panelem WWW, obsługą Lavalink i playlistami YouTube/radiowymi.
+
+## Wygląd bota
+
+Wygląd wiadomości youtube dodany przez panel 
+<br>
+<br>
+![header image](https://i.ibb.co/pqLv1k2/image.png)
+<br>
+Wygląd wiadomości radio dodany przez panel 
+<br>
+<br>
+![header image](https://i.ibb.co/RGpGNFvR/image.png)
+<br>
+<br>
+Wygląd wiadomości play dodany przez slash cmd 
+<br>
+<br>
+![header image](https://i.ibb.co/QRSXnZM/image.png)
+<br>
+<br>
+Wygląd wiadomości kolejka przez slash cmd 
+<br>
+<br>
+![header image](https://i.ibb.co/tMQq0RPd/image.png)
+<br>
+<br>
+
+## Wygląd panelu
+Logowanie
+<br>
+<br>
+![header image](https://cdn.wiedzminpolska.xyz/images/69b57b0e3f422.png)
+<br>
+Po zalogowaniu się 
+<br>
+<br>
+![header image](https://cdn.wiedzminpolska.xyz/images/69b57bbe5145c.png)
+<br>
+<br>
+Wygląd playlisty
+<br>
+<br>
+![header image](https://cdn.wiedzminpolska.xyz/images/69b57c4b053d8.png)
+<br>
+<br>
+Tworzenie playlist i zarządzanie kanałami
+<br>
+<br>
+![header image](https://cdn.wiedzminpolska.xyz/images/69b57ca5ecc09.png)
+<br>
+<br>
